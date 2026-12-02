@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex" />
+    <title>Contact form definition | Noah Muller</title>
+  </head>
+  <body>
+    <p><a href="/contact">Open Noah’s contact page</a></p>
+    <!-- Netlify’s Next.js adapter registers static forms at build time. Keep names and types in sync with ContactForm. -->
+    <form name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field" hidden>
+      <input name="form-name" type="hidden" value="contact" />
+      <input name="bot-field" type="text" />
+      <input name="name" type="text" />
+      <input name="email" type="email" />
+      <input name="phone" type="tel" />
+      <select name="reason">
+        <option>General Inquiry</option>
+        <option>Professional Opportunity</option>
+        <option>Project Feedback</option>
+        <option>Technology Project</option>
+        <option>Other</option>
+      </select>
+      <textarea name="message"></textarea>
+    </form>
+  </body>
+</html>
