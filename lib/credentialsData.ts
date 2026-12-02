@@ -67,11 +67,13 @@ export const credentialCategories: CredentialCategory[] = [
       {
         title: "Strength and Performance Coach (SPC)",
         issuer: "Brookbush Institute",
-        description: "Completed Nov 2026",
+        description: "Completed Nov 26, 2026",
+        validThrough: "Nov 26, 2028",
         bullets: [
           "Strength and power exercise progressions",
           "Resistance training program design and training variables",
         ],
+        link: "/certificates/strength-and-performance-coach-certificate.pdf",
       },
       {
         title: "Integrated Manual Therapy (IMT) Certification",
