@@ -58,6 +58,15 @@ export default function CredentialsPage() {
         verify the credential.
       </p>
 
+      <p className="mt-3 text-sm">
+        <Link
+          href="https://www.credly.com/users/noah-muller"
+          className="font-medium underline underline-offset-4"
+        >
+          View my Credly badges
+        </Link>
+      </p>
+
       {/* On this page index + content layout */}
       <div className="mt-8 grid gap-8 md:grid-cols-[240px_1fr]">
         <aside ref={tocContainerRef} className="sticky top-20 z-20 self-start md:top-24">
