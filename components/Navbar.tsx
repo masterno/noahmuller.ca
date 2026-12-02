@@ -27,12 +27,6 @@ export function Navbar() {
             Projects
           </Link>
           <Link
-            href="/ohs"
-            className="transition-colors text-[color:var(--nav-foreground)]/70 hover:text-[color:var(--nav-foreground)]"
-          >
-            OHS
-          </Link>
-          <Link
             href="/credentials"
             className="transition-colors text-[color:var(--nav-foreground)]/70 hover:text-[color:var(--nav-foreground)]"
           >
@@ -56,7 +50,8 @@ export function Navbar() {
         <div className="flex items-center gap-2 md:hidden">
           <ThemeToggle />
           <button
-            aria-label="Toggle menu"
+            aria-label={open ? "Close menu" : "Open menu"}
+            aria-expanded={open}
             className="inline-flex h-9 w-9 items-center justify-center rounded-md border border-[color:var(--nav-border)] bg-[var(--nav)] text-[color:var(--nav-foreground)]"
             onClick={() => setOpen((v) => !v)}
           >
@@ -91,13 +86,6 @@ export function Navbar() {
               className="text-[color:var(--nav-foreground)]/90"
             >
               Projects
-            </Link>
-            <Link
-              href="/ohs"
-              onClick={() => setOpen(false)}
-              className="text-[color:var(--nav-foreground)]/90"
-            >
-              OHS
             </Link>
             <Link
               href="/credentials"

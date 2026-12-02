@@ -5,7 +5,7 @@ import { ProjectCard } from "../../components/ProjectCard";
 export const metadata = {
   title: "OHS | Noah Muller",
   description:
-    "Occupational Health & Safety Professional – competencies, profile, and OHS-related projects by Noah Muller.",
+    "Occupational Health & Safety Background – competencies, profile, and OHS-related projects by Noah Muller.",
 };
 
 export default function OHSPage() {
@@ -15,17 +15,14 @@ export default function OHSPage() {
       <section className="grid items-start gap-8 md:grid-cols-[1fr_320px]">
         <div>
           <h1 className="text-3xl md:text-4xl font-semibold tracking-tight">
-            Occupational Health & Safety Professional
+            Occupational Health & Safety Background
           </h1>
           <div className="mt-4 max-w-prose">
             <p className="text-foreground/80">
-              A dedicated and proactive professional leveraging over 10 years of experience in
-              high-risk industries, including 2+ years in leadership roles, to transition into the
-              Occupational Health and Safety field. Proven ability to train teams, implement safety
-              protocols, and foster a safety-first culture in environments like construction and
-              landscaping. Combines a deep, scientific understanding of ergonomics and injury
-              prevention with technical skills in data analysis and application development to
-              create innovative, data-driven safety solutions.
+              Before working in kinesiology, I worked in construction and landscaping and led crews
+              on site. This page collects my occupational health and safety experience, training,
+              and earlier projects. That background now informs how I think about physical job
+              demands and return-to-work planning.
             </p>
             <div className="mt-6 flex gap-3">
               <a
