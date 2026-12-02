@@ -15,8 +15,10 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Noah Muller — Portfolio",
-  description: "Registered Kinesiologist & Health Technology Developer",
+  metadataBase: new URL("https://www.noahmuller.ca"),
+  title: "Noah Muller | Kinesiology and health technology",
+  description:
+    "Meet Noah Muller, a Metro Vancouver kinesiologist building practical tools for rehab, coaching, and exercise science.",
 };
 
 export default function RootLayout({

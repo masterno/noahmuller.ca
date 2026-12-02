@@ -1,8 +1,8 @@
 ---
 title: "The 50,000 Pound Hour: My First Step to a New Level of Strength"
 date: "2025-09-09"
-excerpt: "How combining movement science with modern web and AI tooling can improve client outcomes and workflows."
-coverImage: "/images/50k-deadlift.jpeg"
+excerpt: "How I approached a personal training challenge: accumulating 50,000 pounds of deadlift volume in one hour."
+coverImage: "/images/50K-deadlift.jpeg"
 ---
 
 <iframe

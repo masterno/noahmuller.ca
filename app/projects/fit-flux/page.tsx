@@ -1,109 +1,62 @@
+import Image from "next/image";
 import Link from "next/link";
 
-export default function FitFluxCaseStudy() {
+export default function FitfluxCaseStudy() {
   return (
-    <section className="container mx-auto px-4 py-12">
-      <div className="mb-4">
-        <Link href="/projects" className="text-sm text-primary underline-offset-4 hover:underline">
-          ← Back to Projects
-        </Link>
-      </div>
-
-      <div className="grid items-start gap-8 md:grid-cols-[1fr_360px]">
-        <div>
-          <h1 className="text-3xl font-semibold tracking-tight">Fit Flux</h1>
-          <p className="mt-4 max-w-prose text-foreground/70">
-            Professional-grade training tools for everyone. Whether you are an athlete looking for
-            adaptive, AI-driven coaching or a trainer seeking to scale your business with automated
-            programming and client management, Fit Flux delivers a unified platform for
-            high-performance results.
-          </p>
-
-          <div className="mt-6 flex flex-wrap gap-3 text-sm">
-            <Link
-              href="https://fitflux.co"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex h-9 items-center justify-center rounded-md border px-3 hover:bg-secondary/60"
-            >
-              Visit Live Site
-            </Link>
-          </div>
-        </div>
-
-        {/* Right sidebar image */}
-        <aside className="self-start rounded-lg border p-3">
-          <div className="relative aspect-[4/3] w-full overflow-hidden rounded-md border bg-white">
-            {/* Placeholder image until a specific screenshot is available */}
-            <div className="flex h-full items-center justify-center bg-gray-100 text-gray-400">
-              <span className="text-sm">App Screenshot Placeholder</span>
-            </div>
-          </div>
-          <p className="mt-2 text-center text-xs text-foreground/60">Fit Flux - Platform UI</p>
-        </aside>
-      </div>
-
-      <div className="mt-10 grid gap-8">
+    <article className="container mx-auto px-4 py-12">
+      <Link href="/projects" className="text-sm text-primary underline">
+        Back to projects
+      </Link>
+      <p className="mt-8 text-sm font-semibold text-primary">Coaching software · Case study</p>
+      <h1 className="mt-2 text-4xl font-semibold tracking-tight">Fitflux</h1>
+      <p className="mt-4 max-w-prose text-lg text-foreground/80">
+        When a client reports a rough week, a coach needs more than a notification. What was
+        planned, what actually happened, and what needs to change?
+      </p>
+      <figure className="mt-7 max-w-3xl">
+        <Image
+          src="/images/fitflux-preview.webp"
+          alt="A fictional coach’s Daily Review in Fitflux, with client check-ins grouped for follow-up."
+          width={1140}
+          height={740}
+          sizes="(max-width: 800px) 95vw, 768px"
+          className="h-auto w-full rounded-lg border"
+        />
+        <figcaption className="mt-2 text-sm text-foreground/70">
+          Daily Review in the public walkthrough. All displayed coaching data is fictional.
+        </figcaption>
+      </figure>
+      <div className="mt-8 max-w-prose space-y-6">
         <section>
-          <h2 className="text-2xl font-semibold tracking-tight">Two Powerful Modes</h2>
-          <p className="mt-2 max-w-prose text-foreground/70">
-            Fit Flux bridges the gap between individual performance tracking and professional
-            coaching tools.
-          </p>
-
-          <div className="mt-6 grid gap-6 md:grid-cols-2">
-            <div className="rounded-lg border p-4">
-              <h3 className="font-medium text-lg mb-2">For Athletes</h3>
-              <ul className="list-disc pl-5 space-y-1 text-sm text-foreground/70">
-                <li>
-                  <strong>AI Coach:</strong> Adapts to your recovery and performance needs daily.
-                </li>
-                <li>
-                  <strong>Auto-Regulation:</strong> Programs that adjust intensity based on your
-                  readiness.
-                </li>
-                <li>
-                  <strong>Visual Tracking:</strong> Monitor progress with clear data visualization.
-                </li>
-              </ul>
-            </div>
-
-            <div className="rounded-lg border p-4">
-              <h3 className="font-medium text-lg mb-2">For Trainers</h3>
-              <ul className="list-disc pl-5 space-y-1 text-sm text-foreground/70">
-                <li>
-                  <strong>Roster Management:</strong> Streamlined dashboard for all your clients.
-                </li>
-                <li>
-                  <strong>Program Builder:</strong> AI-assisted tools to generate personalized plans
-                  instantly.
-                </li>
-                <li>
-                  <strong>Automated Check-ins:</strong> Save time with automated forms and
-                  compliance tracking.
-                </li>
-              </ul>
-            </div>
-          </div>
-        </section>
-
-        <section>
-          <h2 className="text-2xl font-semibold tracking-tight">Core Technology & Approach</h2>
-          <h3 className="mt-2 text-sm font-medium">Context-Aware Programming</h3>
-          <p className="mt-2 max-w-prose text-foreground/70">
-            Unlike static templates, Fit Flux starts with a comprehensive assessment of goals,
-            injuries, and available equipment. It uses this data to generate structured plans that
-            evolve with the user.
-          </p>
-
-          <h3 className="mt-4 text-sm font-medium">Business Scaling for Coaches</h3>
-          <p className="mt-2 max-w-prose text-foreground/70">
-            The platform is designed to handle multi-client workflows, allowing clinics and coaches
-            to reuse and adapt high-quality templates while maintaining the personal touch required
-            for effective rehabilitation and training.
+          <h2 className="text-xl font-semibold">Start with the client’s day</h2>
+          <p className="mt-2">
+            A client can see the next workout, log readiness, and check in. Those entries stay with
+            the training plan rather than becoming separate messages the coach has to piece
+            together.
           </p>
         </section>
+        <section>
+          <h2 className="text-xl font-semibold">Give the coach a useful next step</h2>
+          <p className="mt-2">
+            Daily Review puts recent check-ins, recovery, and planned follow-ups in one place. The
+            coach can open the context, message the client, or adjust the program. The decision
+            stays with the coach.
+          </p>
+        </section>
+        <section className="rounded-lg border bg-secondary/30 p-5">
+          <h2 className="font-semibold">See the workflow</h2>
+          <p className="mt-2">
+            The public product walkthrough uses fictional coaching data. Access to the app is
+            currently through a waitlist.
+          </p>
+          <a
+            href="https://www.fitflux.co/"
+            className="mt-3 inline-block text-primary underline underline-offset-4"
+          >
+            Explore Fitflux
+          </a>
+        </section>
       </div>
-    </section>
+    </article>
   );
 }

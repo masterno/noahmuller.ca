@@ -10,6 +10,7 @@ type Props = {
   liveLabel?: string | null;
   image?: string | null;
   imageDark?: string | null;
+  preview?: { src: string; alt: string };
   caseStudySlug?: string;
 };
 
@@ -22,20 +23,38 @@ export function ProjectCard({
   liveLabel,
   image,
   imageDark,
+  preview,
   caseStudySlug,
 }: Props) {
   return (
     <div className="group relative flex flex-col overflow-hidden rounded-lg border bg-card p-5 transform-gpu transition-all hover:-translate-y-0.5 hover:bg-secondary/40 hover:shadow-md">
+      {preview ? (
+        <Image
+          src={preview.src}
+          alt={preview.alt}
+          width={1140}
+          height={740}
+          sizes="(max-width: 767px) 95vw, (max-width: 1023px) 45vw, 32vw"
+          className="mb-4 h-auto w-full rounded-md border"
+        />
+      ) : null}
       <div className="flex items-start gap-4">
         {image ? (
           <div className="relative h-14 w-14 shrink-0 overflow-hidden rounded-md border">
             {/* Light mode icon */}
-            <Image src={image} alt={title} fill className="block object-contain p-2 dark:hidden" />
+            <Image
+              src={image}
+              alt=""
+              sizes="56px"
+              fill
+              className={imageDark ? "object-contain p-2 dark:hidden" : "object-contain p-2"}
+            />
             {/* Dark mode icon (optional) */}
             {imageDark ? (
               <Image
                 src={imageDark}
-                alt={title}
+                alt=""
+                sizes="56px"
                 fill
                 className="hidden object-contain p-2 dark:block"
               />
@@ -81,6 +100,7 @@ export function ProjectCard({
           {caseStudySlug ? (
             <Link
               href={`/projects/${caseStudySlug}`}
+              aria-label={`Read the ${title} case study`}
               className="text-primary underline-offset-4 hover:underline"
             >
               Read case study

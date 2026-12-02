@@ -47,37 +47,37 @@ export default function Home() {
         </div>
         <div className="relative z-10 container mx-auto grid items-center gap-8 px-4 md:grid-cols-2">
           <div>
-            <div className="inline-flex items-center gap-2 rounded-full border bg-background/60 px-3 py-1 text-xs text-foreground/70 shadow-sm ring-1 ring-border backdrop-blur">
-              <span className="inline-block h-2 w-2 rounded-full bg-primary" />
-              Available for roles in Kinesiology & Health Tech
-            </div>
-            <h1 className="mt-4 text-4xl font-semibold tracking-tight md:text-5xl">
-              <span className="bg-gradient-to-r from-foreground to-foreground/70 bg-clip-text text-transparent">
-                Noah Muller | B.Kin, CSEP-CPT, HMS, IMT
-              </span>
-              <br />
-              <span className="text-lg opacity-70">
-                Registered Kinesiologist, Personal Trainer & Health Technology Developer
-              </span>
-            </h1>
-            <p className="mt-4 max-w-prose text-foreground/70">
-              Bridging the gap between human movement science and innovative technology to improve
-              client outcomes.
+            <p className="text-sm font-semibold tracking-wide text-primary">
+              Noah Muller · Metro Vancouver, BC
             </p>
-            <div className="mt-6 flex gap-3">
+            <h1 className="mt-3 max-w-[19ch] text-4xl font-semibold leading-tight tracking-tight md:text-5xl">
+              Kinesiologist building tools for rehab, coaching, and exercise science.
+            </h1>
+            <p className="mt-4 max-w-prose text-foreground/80">
+              At CBI Health, I assess what people can do today and build exercise programs around
+              the demands of returning to work. Before the clinic, I led crews in construction and
+              landscaping.
+            </p>
+            <div className="mt-6 flex flex-wrap gap-3">
               <Link
                 href="/projects"
-                className="inline-flex h-10 items-center justify-center rounded-md bg-primary px-4 text-sm font-medium text-primary-foreground hover:opacity-90"
+                className="inline-flex min-h-11 items-center justify-center rounded-md bg-primary px-4 text-sm font-medium text-primary-foreground hover:opacity-90"
               >
-                View My Projects
+                See my work
               </Link>
               <Link
-                href="/credentials"
-                className="inline-flex h-10 items-center justify-center rounded-md border px-4 text-sm font-medium hover:bg-secondary/60"
+                href="/contact"
+                className="inline-flex min-h-11 items-center justify-center rounded-md border bg-background px-4 text-sm font-medium hover:bg-secondary"
               >
-                View Credentials
+                Get in touch
               </Link>
             </div>
+            <p className="mt-4 text-sm text-foreground/70">
+              BCAK-registered kinesiologist · CSEP-CPT ·{" "}
+              <Link href="/credentials" className="underline underline-offset-4">
+                View credentials
+              </Link>
+            </p>
           </div>
           <HeroProfileCard />
         </div>
@@ -95,28 +95,46 @@ export default function Home() {
         </svg>
       </section>
 
-      {/* What I Do */}
+      {/* Featured Projects */}
+      <section className="container mx-auto px-4 pt-12 pb-4">
+        <div className="mb-6 flex items-end justify-between">
+          <h2 className="text-2xl font-semibold tracking-tight">Selected work</h2>
+          <Link href="/projects" className="text-primary underline-offset-4 hover:underline">
+            View all projects
+          </Link>
+        </div>
+        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          {projects
+            .filter((p) => p.featured)
+            .sort((a, b) => (a.featuredOrder ?? 99) - (b.featuredOrder ?? 99))
+            .map((p) => (
+              <ProjectCard key={p.title} {...p} />
+            ))}
+        </div>
+      </section>
+
+      {/* How I work */}
       <section className="container mx-auto px-4 py-12">
-        <h2 className="mb-6 text-2xl font-semibold tracking-tight">What I Do</h2>
+        <h2 className="mb-6 text-2xl font-semibold tracking-tight">How I work</h2>
         <div className="grid gap-6 md:grid-cols-3">
           {[
             {
               title: "Clinical Practice",
-              body: "Movement assessments, exercise programming, and client-centered outcomes with evidence-based methods.",
+              body: "I compare tasks such as lifting and carrying with the demands of a job, then plan how to practise them in rehab.",
               Icon: Activity,
               ctaLabel: "Learn more",
               ctaHref: "/about#clinical",
             },
             {
               title: "Technology Projects",
-              body: "Full‑stack development with Next.js and TypeScript. Strong focus on accessibility and performance.",
+              body: "I build tools for the decisions that follow an assessment: what to record, what to change, and what to check next time.",
               Icon: Code,
               ctaLabel: "Explore Projects",
               ctaHref: "/projects",
             },
             {
               title: "Personal Training",
-              body: "Strength and conditioning programs tailored to goals, injuries, and readiness—with clear progress tracking.",
+              body: "I use training logs, exercise technique, and recovery to decide when to add load or give a movement more practice.",
               Icon: Dumbbell,
               ctaLabel: "Learn more",
               ctaHref: "/about#training",
@@ -159,24 +177,6 @@ export default function Home() {
               </div>
             </div>
           ))}
-        </div>
-      </section>
-
-      {/* Featured Projects */}
-      <section className="container mx-auto px-4 pb-16">
-        <div className="mb-6 flex items-end justify-between">
-          <h2 className="text-2xl font-semibold tracking-tight">Featured Work</h2>
-          <Link href="/projects" className="text-primary underline-offset-4 hover:underline">
-            View all projects
-          </Link>
-        </div>
-        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {projects
-            .filter((p) => p.featured)
-            .sort((a, b) => (a.featuredOrder ?? 99) - (b.featuredOrder ?? 99))
-            .map((p) => (
-              <ProjectCard key={p.title} {...p} />
-            ))}
         </div>
       </section>
 

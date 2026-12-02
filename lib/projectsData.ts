@@ -7,6 +7,7 @@ export type Project = {
   liveLabel?: string | null;
   image?: string | null;
   imageDark?: string | null;
+  preview?: { src: string; alt: string };
   featured?: boolean;
   featuredOrder?: number; // lower = earlier in Featured grid
   category: "health" | "tech";
@@ -15,28 +16,60 @@ export type Project = {
 
 export const projects: Project[] = [
   {
-    title: "Fit Flux",
+    title: "Fitflux",
     description:
-      "A professional-grade training platform combining an AI coach for athletes with powerful roster management and program building tools for trainers. Features auto-regulating plans and daily readiness assessments.",
-    technologies: ["Next.js", "TypeScript", "Tailwind CSS", "AI"],
-    githubUrl: null,
-    liveUrl: "https://fitflux.co",
-    image: "/images/fitfluxlogo.png",
-    imageDark: "/images/fitfluxlogo.png",
+      "A coaching workspace for the question “Who needs a follow-up today?” A coach can review a check-in alongside the client’s program and decide what to change. The public site has a product walkthrough and waitlist.",
+    technologies: ["Coaching software", "Program design"],
+    liveUrl: "https://www.fitflux.co/",
+    liveLabel: "Explore Fitflux",
+    preview: {
+      src: "/images/fitflux-preview.webp",
+      alt: "Fitflux Daily Review showing a fictional coaching roster and its follow-up queue.",
+    },
     featured: true,
     featuredOrder: 1,
     category: "health",
     caseStudySlug: "fit-flux",
   },
   {
+    title: "KinTools",
+    description:
+      "A toolkit for movement assessment. Pick a guided test, record what happened, and use the assessment summary to compare results at a follow-up visit.",
+    technologies: ["Functional assessment", "Guided tests"],
+    liveUrl: "https://kinesiologytools.noahmuller123.chatgpt.site/",
+    liveLabel: "Browse KinTools",
+    preview: {
+      src: "/images/kintools-preview.webp",
+      alt: "KinTools public library with a search box and assessment categories.",
+    },
+    featured: true,
+    featuredOrder: 2,
+    category: "health",
+  },
+  {
+    title: "Open Exercise Science",
+    description:
+      "Free-to-read guides for learning exercise science one subject at a time. Start with a chapter or use the explorer to follow a concept into physiology, biomechanics, and related subjects.",
+    technologies: ["Exercise science", "Education"],
+    liveUrl: "https://open-exercise-science.noahmuller123.chatgpt.site/",
+    liveLabel: "Explore the subjects",
+    preview: {
+      src: "/images/oes-preview.webp",
+      alt: "Open Exercise Science field atlas with links to its guides and knowledge graph.",
+    },
+    featured: true,
+    featuredOrder: 3,
+    category: "health",
+  },
+  {
     title: "HPPAP – Open Source Pain Assessment Tool",
     description:
-      "Standard 1-10 pain scales often fail to capture the full picture of a client's experience. To address this, I developed HPPAP, an open-source web app that provides a more comprehensive, multidimensional pain assessment, allowing clinicians to gain deeper insights into a patient's condition.",
+      "An open-source prototype that records several aspects of a person’s pain experience alongside a numeric rating.",
     technologies: ["React", "TypeScript", "Vite"],
     githubUrl: "https://github.com/masterno/HPPAP2.0",
     liveUrl: "https://masterno.github.io/HPPAP2.0/",
     image: "/file.svg",
-    featured: true,
+    featured: false,
     featuredOrder: 1,
     category: "health",
     caseStudySlug: "hppap",
@@ -44,13 +77,13 @@ export const projects: Project[] = [
   {
     title: "Advanced Calorie Estimator",
     description:
-      "While standard MET calculations are a useful baseline, they don't account for individual differences in fitness and physiology. I engineered a more precise solution: a Python-based machine learning model trained on real-world data to provide a more personalized and accurate prediction of a client's energy expenditure during exercise.",
+      "A Python modelling project exploring how exercise and participant characteristics affect estimates of energy expenditure.",
     technologies: ["Python", "scikit-learn", "Pandas"],
     githubUrl: "https://github.com/masterno/Advanced-Calorie-Estimator",
     liveUrl: "https://masterno.github.io/Advanced-Calorie-Estimator",
     image: "/images/bicycle-light-mode.png",
     imageDark: "/images/bicycle-dark-mode.png",
-    featured: true,
+    featured: false,
     featuredOrder: 2,
     category: "health",
     caseStudySlug: "advanced-calorie-estimator",
@@ -58,13 +91,13 @@ export const projects: Project[] = [
   {
     title: "AI-Powered Overhead Squat Assessor",
     description:
-      "A clinical tool designed for physical therapists and trainers to streamline movement screening. This application uses AI to analyze observational and goniometric data from an overhead squat, identifying potential muscle imbalances. It then generates a fully customizable, data-driven corrective exercise plan, complete with exercise alternatives and exportable reports, enhancing diagnostic efficiency and client care.",
+      "An exploratory app that organizes observations from an overhead squat and drafts an editable exercise plan. It is not a diagnostic test.",
     technologies: ["React", "TypeScript", "Gemini API", "Tailwind CSS"],
     githubUrl: undefined,
     liveUrl: "https://overhead-squat-assessor-335483159135.us-west1.run.app/",
     liveLabel: "Live App",
     image: "/file.svg",
-    featured: true,
+    featured: false,
     featuredOrder: 3,
     category: "health",
     caseStudySlug: "overhead-squat-assessor",
