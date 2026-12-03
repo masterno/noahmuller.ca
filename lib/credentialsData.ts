@@ -47,7 +47,7 @@ export const credentialCategories: CredentialCategory[] = [
         title: "CSEP Certified Personal Trainer (CSEP‑CPT)",
         kind: "Certification",
         featured: true,
-        proofLabel: "View prior certificate",
+        proofLabel: "View current certificate",
         issuer: "Canadian Society for Exercise Physiology",
         description: "Prior certificate issued Apr 2, 2025. Renewal issued Apr 22, 2026.",
         bullets: [
@@ -55,7 +55,7 @@ export const credentialCategories: CredentialCategory[] = [
           "CSEP‑PATH® administration",
         ],
         expiresOn: "2027-03-31",
-        link: "/certificates/CSEP-CPT.pdf",
+        link: "/certificates/CSEP-CPT-2026-2027.pdf",
       },
       {
         title: "Physiotutors Masterclasses",
@@ -210,6 +210,10 @@ export const credentialCategories: CredentialCategory[] = [
         issuer: "CSEP",
         bullets: ["Updated scope; best practices across the lifespan"],
         link: "/certificates/CSEP-CPT-scope-update-working-with-all-ages.pdf",
+      },
+      {
+        title: "Canadian 24-Hour Movement Guidelines for Adults: Balance and Functional Training",
+        issuer: "CSEP",
       },
       {
         title: "Pain BC – Pain Foundations (Basic & Advanced)",
