@@ -47,12 +47,14 @@ export const credentialCategories: CredentialCategory[] = [
         title: "CSEP Certified Personal Trainer (CSEP‑CPT)",
         kind: "Certification",
         featured: true,
+        proofLabel: "View prior certificate",
         issuer: "Canadian Society for Exercise Physiology",
+        description: "Prior certificate issued Apr 2, 2025. Renewal issued Apr 22, 2026.",
         bullets: [
           "National certification for assessment and prescription",
           "CSEP‑PATH® administration",
         ],
-        expiresOn: "2026-03-31",
+        expiresOn: "2027-03-31",
         link: "/certificates/CSEP-CPT.pdf",
       },
       {
