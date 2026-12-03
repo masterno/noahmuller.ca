@@ -5,6 +5,9 @@ import {
   type CredentialCategory,
 } from "../../lib/credentialsData";
 
+// Refresh the historical status of dated records daily.
+export const revalidate = 86400;
+
 const featuredCredentials = credentialCategories.flatMap(({ items }) =>
   items.filter((item) => item.featured),
 );
@@ -62,10 +65,49 @@ function CredentialDetails({ item }: { item: Credential }) {
   );
 }
 
-function CredentialStatus({ item }: { item: Credential }) {
-  if (!item.validThrough) return null;
+const credentialDay = new Intl.DateTimeFormat("en-US", {
+  month: "short",
+  day: "numeric",
+  year: "numeric",
+  timeZone: "UTC",
+});
+const credentialMonth = new Intl.DateTimeFormat("en-US", {
+  month: "short",
+  year: "numeric",
+  timeZone: "UTC",
+});
+const vancouverDate = new Intl.DateTimeFormat("en-CA", {
+  year: "numeric",
+  month: "2-digit",
+  day: "2-digit",
+  timeZone: "America/Vancouver",
+});
 
-  return <span>Valid through {item.validThrough}</span>;
+function CredentialDates({ item, today }: { item: Credential; today: string }) {
+  const { dateNote, expiresOn } = item;
+  if (!dateNote && !expiresOn) return null;
+
+  const historical = expiresOn && expiresOn < today.slice(0, expiresOn.length);
+  const expiry =
+    expiresOn &&
+    (expiresOn.length === 7
+      ? credentialMonth.format(new Date(expiresOn + "-01T00:00:00Z"))
+      : credentialDay.format(new Date(expiresOn + "T00:00:00Z")));
+
+  return (
+    <p className="mt-1 flex flex-wrap items-baseline gap-x-2 gap-y-0.5 text-sm text-muted-foreground">
+      {dateNote && <span>{dateNote}</span>}
+      {dateNote && expiresOn && <span aria-hidden>·</span>}
+      {historical && <span className="font-semibold text-foreground/85">Historical</span>}
+      {historical && <span aria-hidden>·</span>}
+      {expiresOn && (
+        <span>
+          {historical ? "Expired " : "Valid through "}
+          <time dateTime={expiresOn}>{expiry}</time>
+        </span>
+      )}
+    </p>
+  );
 }
 
 function SectionLinks() {
@@ -88,7 +130,7 @@ function SectionLinks() {
   );
 }
 
-function CredentialSection({ category }: { category: CredentialCategory }) {
+function CredentialSection({ category, today }: { category: CredentialCategory; today: string }) {
   return (
     <section aria-labelledby={category.id}>
       <h2
@@ -102,20 +144,20 @@ function CredentialSection({ category }: { category: CredentialCategory }) {
         {category.items.map((item) => (
           <li
             key={item.title}
-            className="grid gap-x-6 gap-y-1 py-3.5 sm:grid-cols-[minmax(0,1fr)_auto]"
+            className="grid gap-x-6 gap-y-1 py-3 sm:grid-cols-[minmax(0,1fr)_auto]"
           >
             <div className="min-w-0">
               <h3 className="font-semibold leading-snug">{item.title}</h3>
               <p className="mt-1 flex flex-wrap items-baseline gap-x-2 gap-y-0.5 text-sm text-muted-foreground">
-                <span>{item.issuer}</span>
-                <span aria-hidden>·</span>
+                {item.issuer && (
+                  <>
+                    <span>{item.issuer}</span>
+                    <span aria-hidden>·</span>
+                  </>
+                )}
                 <span>{item.kind ?? "Coursework"}</span>
               </p>
-              {item.validThrough && (
-                <p className="mt-1 text-sm text-muted-foreground">
-                  <CredentialStatus item={item} />
-                </p>
-              )}
+              <CredentialDates item={item} today={today} />
               <CredentialDetails item={item} />
             </div>
             {item.link && (
@@ -131,26 +173,45 @@ function CredentialSection({ category }: { category: CredentialCategory }) {
 }
 
 export default function CredentialsPage() {
+  const today = vancouverDate.format(new Date());
+
   return (
-    <div className="mx-auto max-w-[72rem] px-5 pt-10 pb-16 sm:px-8 sm:pt-16 sm:pb-24">
-      <header className="flex flex-wrap items-end justify-between gap-x-8 gap-y-3">
-        <div>
-          <h1 className="text-4xl font-semibold tracking-tight sm:text-6xl">Credentials</h1>
-          <p className="mt-3 max-w-[48ch] text-base leading-relaxed text-muted-foreground">
+    <div className="mx-auto max-w-[72rem] px-5 pt-10 pb-16 sm:px-8 sm:pt-16 sm:pb-24 [html:has(&)]:scroll-auto">
+      <header>
+        <h1 className="text-4xl font-semibold tracking-tight sm:text-6xl">Credentials</h1>
+        <div className="mt-3 flex flex-wrap items-baseline gap-x-6 gap-y-1">
+          <p className="text-base leading-relaxed text-muted-foreground">
             Professional registration, education, certifications, and continuing education.
           </p>
+          <a
+            href="https://www.credly.com/users/noah-muller"
+            className={proofStyle + " text-sm " + focus}
+          >
+            View Credly badges <ArrowUpRight aria-hidden className="size-3.5" />
+          </a>
         </div>
-        <a
-          href="https://www.credly.com/users/noah-muller"
-          className={proofStyle + " text-sm " + focus}
-        >
-          View Credly badges <ArrowUpRight aria-hidden className="size-3.5" />
-        </a>
       </header>
+
+      <nav aria-label="On this page" className="mt-4 border-y border-border text-sm lg:hidden">
+        <details className="group">
+          <summary
+            className={
+              "flex min-h-11 cursor-pointer list-none items-center justify-between gap-2 font-semibold [&::-webkit-details-marker]:hidden " +
+              focus
+            }
+          >
+            Jump to a section
+            <ChevronDown aria-hidden className="size-4 group-open:rotate-180" />
+          </summary>
+          <div className="pb-3">
+            <SectionLinks />
+          </div>
+        </details>
+      </nav>
 
       <section
         aria-labelledby="featured-qualifications"
-        className="mt-7 rounded-xl border border-primary/15 bg-primary/6 px-5 pt-5 pb-1 sm:mt-9 sm:px-7 sm:pt-6 sm:pb-6"
+        className="mt-5 rounded-xl border border-primary/15 bg-primary/6 px-5 pt-4 pb-1 sm:px-7 sm:pt-6 sm:pb-6 lg:mt-9"
       >
         <h2 id="featured-qualifications" className="text-sm font-semibold">
           Featured qualifications
@@ -162,7 +223,7 @@ export default function CredentialsPage() {
           {featuredCredentials.map((item) => (
             <li
               key={item.title}
-              className="flex flex-col items-start py-4 first:pt-2 last:pb-4 sm:px-5 sm:py-0 sm:first:pt-0 sm:first:pl-0 sm:last:pr-0 sm:last:pb-0 lg:px-6"
+              className="flex flex-col items-start py-3 first:pt-2 last:pb-3 sm:px-5 sm:py-0 sm:first:pt-0 sm:first:pl-0 sm:last:pr-0 sm:last:pb-0 lg:px-6"
             >
               <p className="text-xs font-semibold tracking-wide text-muted-foreground uppercase">
                 {item.kind}
@@ -171,11 +232,7 @@ export default function CredentialsPage() {
                 {item.title}
               </h3>
               <p className="mt-1 text-sm text-muted-foreground">{item.issuer}</p>
-              {item.validThrough && (
-                <p className="mt-1 text-sm text-muted-foreground">
-                  <CredentialStatus item={item} />
-                </p>
-              )}
+              <CredentialDates item={item} today={today} />
               <div className="mt-auto pt-1.5 text-sm">
                 <CredentialProof item={item} />
               </div>
@@ -194,26 +251,10 @@ export default function CredentialsPage() {
             <SectionLinks />
           </div>
         </nav>
-        <nav aria-label="On this page" className="border-y border-border text-sm lg:hidden">
-          <details className="group">
-            <summary
-              className={
-                "flex min-h-11 cursor-pointer list-none items-center justify-between gap-2 font-semibold [&::-webkit-details-marker]:hidden " +
-                focus
-              }
-            >
-              Jump to a section
-              <ChevronDown aria-hidden className="size-4 group-open:rotate-180" />
-            </summary>
-            <div className="pb-3">
-              <SectionLinks />
-            </div>
-          </details>
-        </nav>
 
         <div className="space-y-10 sm:space-y-14">
           {credentialCategories.map((category) => (
-            <CredentialSection key={category.id} category={category} />
+            <CredentialSection key={category.id} category={category} today={today} />
           ))}
         </div>
       </div>

@@ -1,6 +1,7 @@
 export type CredentialKind =
   | "Registration"
   | "Degree"
+  | "Diploma"
   | "Certification"
   | "Coursework"
   | "Academic certificate";
@@ -14,7 +15,8 @@ export type Credential = {
   description?: string;
   bullets?: string[]; // prefer over long description for scannability
   link?: string | null;
-  validThrough?: string | null; // e.g., "Nov 2026"
+  dateNote?: string;
+  expiresOn?: string; // ISO date or month, matching the precision of the record
 };
 
 export type CredentialCategory = {
@@ -36,8 +38,9 @@ export const credentialCategories: CredentialCategory[] = [
         featured: true,
         proofLabel: "View membership record",
         issuer: "British Columbia Association of Kinesiologists (BCAK)",
+        dateNote: "Record dated Sep 12, 2025",
         description:
-          "Professional registration recognizing competency to practice in BC; adheres to scope of practice, code of ethics, and CE requirements.",
+          "The certificate records practising membership in good standing as of the issue date.",
         link: "/certificates/bcak.pdf",
       },
       {
@@ -47,12 +50,14 @@ export const credentialCategories: CredentialCategory[] = [
         issuer: "Canadian Society for Exercise Physiology",
         bullets: [
           "National certification for assessment and prescription",
-          "Qualified to administer CSEP‑PATH®",
+          "CSEP‑PATH® administration",
         ],
+        expiresOn: "2026-03-31",
         link: "/certificates/CSEP-CPT.pdf",
       },
       {
         title: "Physiotutors Masterclasses",
+        proofLabel: "View certificates",
         issuer: "Physiotutors",
         description: "22 master classes from Physiotutors",
         bullets: [
@@ -67,8 +72,8 @@ export const credentialCategories: CredentialCategory[] = [
         title: "Strength and Performance Coach (SPC)",
         kind: "Certification",
         issuer: "Brookbush Institute",
-        description: "Completed Nov 26, 2026",
-        validThrough: "Nov 26, 2028",
+        dateNote: "Completed Nov 26, 2026",
+        expiresOn: "2028-11-26",
         bullets: [
           "Strength and power exercise progressions",
           "Resistance training program design and training variables",
@@ -84,7 +89,7 @@ export const credentialCategories: CredentialCategory[] = [
           "Joint mobilization, soft‑tissue techniques",
           "Movement analysis and manual interventions",
         ],
-        validThrough: "July 2027",
+        expiresOn: "2027-08-04",
         link: "/certificates/integrated-manual-therapist-certificate.pdf",
       },
       {
@@ -96,7 +101,7 @@ export const credentialCategories: CredentialCategory[] = [
           "Postural/movement impairment analysis",
           "Corrective exercise design",
         ],
-        validThrough: "Jun 2027",
+        expiresOn: "2027-06-08",
         link: "/certificates/human-movement-specialist-certificate.pdf",
       },
       {
@@ -107,7 +112,7 @@ export const credentialCategories: CredentialCategory[] = [
           "Evidence‑based assessment and program design",
           "Individualized training plans; injury prevention",
         ],
-        validThrough: "Jul 2027",
+        expiresOn: "2027-07-06",
         link: "/certificates/certified-personal-trainer-certificate(brookbush).pdf",
       },
     ],
@@ -117,27 +122,29 @@ export const credentialCategories: CredentialCategory[] = [
     name: "Education",
     items: [
       {
-        title: "Kinesiology (Bachelor's)",
+        title: "Bachelor of Human Kinetics",
         kind: "Degree",
         featured: true,
         proofLabel: "View diploma",
         issuer: "University of British Columbia",
-        description: "Sept 2019 – Apr 2021 • GPA 3.95",
+        dateNote: "Conferred Jun 2021",
+        description: "Studied kinesiology from September 2019 to April 2021. GPA 3.95.",
         link: "/certificates/Bachelor-of-Human-Kinetics.jpg",
       },
       {
-        title: "Human Kinetics (Associate Degree of Exercise Science)",
-        kind: "Degree",
+        title: "Human Kinetics – Exercise Science",
+        kind: "Diploma",
         proofLabel: "View diploma",
         issuer: "Capilano University",
-        description: "Sept 2015 – Apr 2018",
+        dateNote: "Conferred May 2018",
+        description: "Attended from September 2015 to April 2018.",
         link: "/certificates/Diploma-Exercise-Science.jpg",
       },
       {
         title: "Web Design and Development (Certificate)",
         kind: "Academic certificate",
         issuer: "Vancouver Arts College",
-        description: "Sept 2010 – Apr 2011",
+        dateNote: "Sep 2010 – Apr 2011",
       },
     ],
   },
@@ -299,7 +306,7 @@ export const credentialCategories: CredentialCategory[] = [
       {
         title: "Modern Web Development with TypeScript",
         issuer: "Edureka | Coursera",
-        description: "Completed Dec 2025",
+        dateNote: "Completed Dec 2025",
         bullets: [
           "TypeScript fundamentals, compiler options, and advanced typing",
           "Applied OOP principles in TypeScript for scalable application design",
@@ -311,7 +318,7 @@ export const credentialCategories: CredentialCategory[] = [
       {
         title: "Learn Tailwind CSS",
         issuer: "Scrimba | Coursera",
-        description: "Completed Dec 2025",
+        dateNote: "Completed Dec 2025",
         bullets: [
           "Applied Tailwind CSS utility classes for efficient, consistent styling",
           "Designed responsive layouts across multiple device sizes",
@@ -385,7 +392,7 @@ export const credentialCategories: CredentialCategory[] = [
       },
       {
         title: "AI Foundations for Business Specialization",
-        issuer: "IBM |Coursera",
+        issuer: "IBM | Coursera",
         bullets: [
           "Applied AI/Data concepts for business",
           "AI Ladder: data → deploy/operationalize",
@@ -421,7 +428,7 @@ export const credentialCategories: CredentialCategory[] = [
           "Ads & Social Media",
           "Consumer Behavior & Ethical Strategies",
         ],
-        validThrough: "Jan 2027",
+        expiresOn: "2027-01",
         link: "https://app-na3.hubspot.com/academy/achievements/bvc07dbz/en/1/noah-muller/digital-marketing",
       },
       {
@@ -478,19 +485,18 @@ export const credentialCategories: CredentialCategory[] = [
         kind: "Certification",
         issuer: "St. John Ambulance",
         description: "Comprehensive first aid and CPR.",
-        validThrough: "Nov 2026",
+        expiresOn: "2026-11-08",
         link: "/certificates/Emergency-First-Aid-Noah-Muller.pdf",
       },
       {
         title: "WHMIS",
         issuer: "eSafetyFirst",
         description: "Workplace hazardous materials safety; labels and SDS understanding.",
-        validThrough: "Jan 2026",
+        expiresOn: "2026-01-13",
         link: "/certificates/WHMIS-CERT2.pdf",
       },
       {
         title: "Skidsteer Operator Certificate",
-        issuer: "—",
         description: "Safe operation and maintenance of skid steer heavy equipment.",
       },
       {
@@ -513,9 +519,9 @@ export const credentialCategories: CredentialCategory[] = [
       },
       {
         title: "Supervising for Safety",
-        issuer: "WorksafeBC",
+        issuer: "WorkSafeBC",
         bullets: [
-          "Safety management systms.",
+          "Safety management systems.",
           "Musculoskeletal injury reduction.",
           "Workplace evaluations.",
           "Incident analysis.",
