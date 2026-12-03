@@ -214,13 +214,23 @@
 }
 
 .hero {
-  padding-block: clamp(2.5rem, 5vw, 4.5rem) clamp(1.5rem, 3.5vw, 3.125rem);
+  padding-block: clamp(2.25rem, 4.5vw, 4rem) clamp(1.5rem, 3.8vw, 3.5rem);
 }
 
 .heroLayout {
   display: grid;
-  align-items: end;
-  gap: clamp(1rem, 3vw, 3rem);
+  align-items: center;
+  gap: clamp(0.875rem, 3.5vw, 4rem);
+}
+
+.portrait {
+  display: block;
+  width: clamp(11rem, 52vw, 13rem);
+  max-width: 100%;
+  height: auto;
+  aspect-ratio: 13 / 10;
+  object-fit: cover;
+  object-position: center top;
 }
 
 .hero h1 {
@@ -234,6 +244,11 @@
 
 .hero .context {
   margin-block-end: clamp(0.75rem, 2vw, 1.25rem);
+}
+
+.hero .introduction {
+  margin-block-start: clamp(1.125rem, 1.75vw, 1.5rem);
+  max-width: 49ch;
 }
 
 .work {
@@ -268,11 +283,19 @@
   border-top: 0;
 }
 
-@media (min-width: 53rem) {
+@media (min-width: 48rem) {
   .heroLayout {
-    grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr) minmax(0, 31%);
   }
 
+  .portrait {
+    justify-self: end;
+    width: min(100%, 22.5rem);
+    aspect-ratio: 1;
+  }
+}
+
+@media (min-width: 53rem) {
   .workList {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }

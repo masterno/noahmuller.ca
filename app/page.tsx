@@ -56,7 +56,6 @@ function SelectedWork() {
                       ? "(max-width: 847px) 90vw, 740px"
                       : "(max-width: 847px) 90vw, 568px"
                   }
-                  preload={index === 0}
                   className={styles.preview}
                 />
               )}
@@ -116,8 +115,6 @@ export default function Home() {
           <div>
             <p className={styles.context}>Registered kinesiologist · Metro Vancouver, BC</p>
             <h1 id="home-title">Tools for rehab and coaching.</h1>
-          </div>
-          <div>
             <p className={styles.introduction}>
               At CBI Health, I help people prepare to return to work. I build software to help
               coaches review check-ins and clinicians record movement assessments.
@@ -137,6 +134,15 @@ export default function Home() {
               </Link>
             </p>
           </div>
+          <Image
+            src="/images/headshot.png"
+            alt="Portrait of Noah Muller in a navy suit"
+            width={1024}
+            height={1024}
+            sizes="(max-width: 767px) 208px, (max-width: 1199px) 29vw, 360px"
+            preload
+            className={styles.portrait}
+          />
         </div>
       </section>
 
