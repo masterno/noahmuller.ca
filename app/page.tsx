@@ -113,11 +113,11 @@ export default function Home() {
       <section className={styles.hero} aria-labelledby="home-title">
         <div className={styles.shell + " " + styles.heroLayout}>
           <div>
-            <p className={styles.context}>Registered kinesiologist · Metro Vancouver, BC</p>
-            <h1 id="home-title">Tools for rehab and coaching.</h1>
+            <p className={styles.context}>Noah Muller · Registered kinesiologist</p>
+            <h1 id="home-title">I build tools for rehab and coaching.</h1>
             <p className={styles.introduction}>
-              At CBI Health, I help people prepare to return to work. I build software to help
-              coaches review check-ins and clinicians record movement assessments.
+              My software helps coaches review check-ins and clinicians record movement assessments.
+              I also publish free exercise science guides.
             </p>
             <div className={styles.actions}>
               <a href="#selected-work" className={styles.primaryLink}>
