@@ -185,6 +185,13 @@ export default function CredentialsPage() {
               <a href="https://www.credly.com/users/noah-muller" className={styles.proof}>
                 View my Credly badges <ArrowUpRight aria-hidden className="size-3.5 shrink-0" />
               </a>
+              <a
+                href="https://www.skills.google/public_profiles/4fed170e-c43e-433b-869a-c97936a4688c"
+                className={styles.proof}
+              >
+                View my Google Skills badges{" "}
+                <ArrowUpRight aria-hidden className="size-3.5 shrink-0" />
+              </a>
             </div>
           </div>
 
