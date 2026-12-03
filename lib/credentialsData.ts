@@ -102,7 +102,7 @@ export const credentialCategories: CredentialCategory[] = [
           "Postural/movement impairment analysis",
           "Corrective exercise design",
         ],
-        expiresOn: "2027-06-08",
+        expiresOn: "2028-11-26",
         link: "/certificates/human-movement-specialist-certificate.pdf",
       },
       {
