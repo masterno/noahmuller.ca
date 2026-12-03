@@ -1,4 +1,14 @@
+export type CredentialKind =
+  | "Registration"
+  | "Degree"
+  | "Certification"
+  | "Coursework"
+  | "Academic certificate";
+
 export type Credential = {
+  kind?: CredentialKind;
+  featured?: boolean;
+  proofLabel?: string;
   title: string;
   issuer?: string;
   description?: string;
@@ -10,47 +20,36 @@ export type Credential = {
 export type CredentialCategory = {
   id: string;
   name: string;
-  intro?: string;
+  shortName?: string;
   items: Credential[];
 };
 
-// Order matters for page display. Education first per request.
 export const credentialCategories: CredentialCategory[] = [
-  {
-    id: "education",
-    name: "Education",
-    intro: "Academic degrees and formal education.",
-    items: [
-      {
-        title: "Kinesiology (Bachelor's)",
-        issuer: "University of British Columbia",
-        description: "Sept 2019 – Apr 2021 • GPA 3.95",
-        link: "/certificates/Bachelor-of-Human-Kinetics.jpg",
-      },
-      {
-        title: "Human Kinetics (Associate Degree of Exercise Science)",
-        issuer: "Capilano University",
-        description: "Sept 2015 – Apr 2018",
-        link: "/certificates/Diploma-Exercise-Science.jpg",
-      },
-      {
-        title: "Web Design and Development (Certificate)",
-        issuer: "Vancouver Arts College",
-        description: "Sept 2010 – Apr 2011",
-      },
-    ],
-  },
   {
     id: "clinical",
     name: "Clinical & Kinesiology Credentials",
-    intro: "Establishing core professional authority in practice.",
+    shortName: "Clinical & kinesiology",
     items: [
       {
         title: "Registered Kinesiologist",
+        kind: "Registration",
+        featured: true,
+        proofLabel: "View membership record",
         issuer: "British Columbia Association of Kinesiologists (BCAK)",
         description:
           "Professional registration recognizing competency to practice in BC; adheres to scope of practice, code of ethics, and CE requirements.",
-        link: "/certificates/BCAK.pdf",
+        link: "/certificates/bcak.pdf",
+      },
+      {
+        title: "CSEP Certified Personal Trainer (CSEP‑CPT)",
+        kind: "Certification",
+        featured: true,
+        issuer: "Canadian Society for Exercise Physiology",
+        bullets: [
+          "National certification for assessment and prescription",
+          "Qualified to administer CSEP‑PATH®",
+        ],
+        link: "/certificates/CSEP-CPT.pdf",
       },
       {
         title: "Physiotutors Masterclasses",
@@ -66,6 +65,7 @@ export const credentialCategories: CredentialCategory[] = [
       },
       {
         title: "Strength and Performance Coach (SPC)",
+        kind: "Certification",
         issuer: "Brookbush Institute",
         description: "Completed Nov 26, 2026",
         validThrough: "Nov 26, 2028",
@@ -77,6 +77,7 @@ export const credentialCategories: CredentialCategory[] = [
       },
       {
         title: "Integrated Manual Therapy (IMT) Certification",
+        kind: "Certification",
         issuer: "Brookbush Institute",
         bullets: [
           "Evidence‑based musculoskeletal assessment",
@@ -88,6 +89,7 @@ export const credentialCategories: CredentialCategory[] = [
       },
       {
         title: "Human Movement Specialist (HMS)",
+        kind: "Certification",
         issuer: "Brookbush Institute",
         bullets: [
           "Advanced movement assessment",
@@ -99,6 +101,7 @@ export const credentialCategories: CredentialCategory[] = [
       },
       {
         title: "Certified Personal Trainer (CPT)",
+        kind: "Certification",
         issuer: "Brookbush Institute",
         bullets: [
           "Evidence‑based assessment and program design",
@@ -107,148 +110,41 @@ export const credentialCategories: CredentialCategory[] = [
         validThrough: "Jul 2027",
         link: "/certificates/certified-personal-trainer-certificate(brookbush).pdf",
       },
-      {
-        title: "CSEP Certified Personal Trainer (CSEP‑CPT)",
-        issuer: "Canadian Society for Exercise Physiology",
-        bullets: [
-          "National certification for assessment and prescription",
-          "Qualified to administer CSEP‑PATH®",
-        ],
-        link: "/certificates/CSEP-CPT.pdf",
-      },
     ],
   },
   {
-    id: "tech",
-    name: "Technology, AI & Data Science",
-    intro: "This section highlights unique technical skills and applied coursework.",
+    id: "education",
+    name: "Education",
     items: [
       {
-        title: "Applied Software Engineering Fundamentals",
-        issuer: "IBM | Coursera",
-        bullets: [
-          "Software development lifecycle (SDLC)",
-          "Python app development and deployment",
-          "Git and GitHub for version control",
-          "Bash and Shell scripts",
-        ],
-        link: "https://coursera.org/share/4eea4e88f96ba991d56c4f9f1d21bb99",
+        title: "Kinesiology (Bachelor's)",
+        kind: "Degree",
+        featured: true,
+        proofLabel: "View diploma",
+        issuer: "University of British Columbia",
+        description: "Sept 2019 – Apr 2021 • GPA 3.95",
+        link: "/certificates/Bachelor-of-Human-Kinetics.jpg",
       },
       {
-        title: "Modern Web Development with TypeScript",
-        issuer: "Edureka | Coursera",
-        description: "Completed Dec 2025",
-        bullets: [
-          "TypeScript fundamentals, compiler options, and advanced typing",
-          "Applied OOP principles in TypeScript for scalable application design",
-          "Built strongly typed React frontends with UI component libraries",
-          "Developed secure Node.js + MongoDB backends with TypeScript",
-        ],
-        link: "https://www.coursera.org/share/06276c6e44e52be09d46eafb36f45b86",
+        title: "Human Kinetics (Associate Degree of Exercise Science)",
+        kind: "Degree",
+        proofLabel: "View diploma",
+        issuer: "Capilano University",
+        description: "Sept 2015 – Apr 2018",
+        link: "/certificates/Diploma-Exercise-Science.jpg",
       },
       {
-        title: "Learn Tailwind CSS",
-        issuer: "Scrimba | Coursera",
-        description: "Completed Dec 2025",
-        bullets: [
-          "Applied Tailwind CSS utility classes for efficient, consistent styling",
-          "Designed responsive layouts across multiple device sizes",
-          "Built modular typography systems for clean, readable interfaces",
-        ],
-        link: "https://coursera.org/share/e6f093e1c2507c0b4cd2d137309807b8",
-      },
-      {
-        title: "AI Developer Professional Certificate",
-        issuer: "IBM | Coursera",
-        bullets: [
-          "Built full‑stack apps with Python, Flask, JS/HTML/CSS",
-          "Applied generative AI + prompt engineering for chatbots",
-          "Covered SDLC and core AI concepts",
-        ],
-        link: "https://coursera.org/share/da5a798ac863e1a300734eab74d7fb23",
-      },
-      {
-        title: "Certificate in Computer Science",
-        issuer: "Codecademy",
-        bullets: [
-          "Python, data structures, algorithms, discrete math",
-          "Databases (SQL/Postgres), computer architecture",
-          "Git/GitHub, software engineering fundamentals",
-        ],
-        link: "/certificates/Computer-Science-Certificate-Codecademy.pdf",
-      },
-      {
-        title: "Key Technologies for Business",
-        issuer: "IBM | Coursera",
-        bullets: [
-          "Cloud, Data & AI fundamentals",
-          "Business value/ROI framing and real‑world use cases",
-        ],
-        link: "https://coursera.org/share/65ff64b46dddcded8c15f23f2c83e390",
-      },
-      {
-        title: "Generative AI for Software Development",
-        issuer: "IBM | Coursera",
-        bullets: [
-          "Identified real-world generative AI uses and describe popular generative AI models and tools for text, code, image, audio, and video",
-          "Explained generative AI prompt engineering concepts, examples, and common tools and learn techniques needed to create effective, impactful prompts",
-          "Learned about tools and techniques to generate code snippets, scripts, test cases, and applications using generative AI models",
-          "Developed innovative software engineering solutions using AI-powered tools and LLMs  ",
-        ],
-        link: "https://coursera.org/share/cb66b7600648233d21d3305c1d255f80",
-      },
-      {
-        title: "Google AI Essentials",
-        issuer: "Coursera",
-        bullets: [
-          "Prompt engineering and responsible AI",
-          "Use gen‑AI to accelerate daily workflows",
-        ],
-        link: "https://coursera.org/share/42c9964ba2ed7f0cf3b59cf05bbca76b",
-      },
-      {
-        title: "Google Prompting Essentials Specialization",
-        issuer: "Coursera",
-        bullets: ["5‑step prompting framework", "Role‑play agents for targeted feedback"],
-        link: "https://coursera.org/share/44519615a08bc16b07578d3823aff3a5",
-      },
-      {
-        title: "Generative AI Leader",
-        issuer: "Google Cloud | Coursera",
-        bullets: [
-          "AI strategy and leadership fundamentals",
-          "Ethics, governance, and organizational adoption",
-        ],
-        link: "https://coursera.org/share/0add86dad9fda59d8e9d7c351c0fb528",
-      },
-      {
-        title: "AI Foundations for Business Specialization",
-        issuer: "IBM |Coursera",
-        bullets: [
-          "Applied AI/Data concepts for business",
-          "AI Ladder: data → deploy/operationalize",
-        ],
-        link: "https://coursera.org/share/bc2e25b39797ea16aa06750fec9f1435",
-      },
-      {
-        title: "Learn Python 3",
-        issuer: "Codecademy",
-        bullets: ["Python syntax, types, control flow, functions"],
-        link: "/certificates/Python3-Certificate-Codecademy.pdf",
-      },
-      {
-        title: "Learn JavaScript",
-        issuer: "Codecademy",
-        bullets: ["Variables, functions, arrays/objects, DOM"],
-        link: "/certificates/Javascript-Certificate-Codecademy.pdf",
+        title: "Web Design and Development (Certificate)",
+        kind: "Academic certificate",
+        issuer: "Vancouver Arts College",
+        description: "Sept 2010 – Apr 2011",
       },
     ],
   },
   {
     id: "advanced",
     name: "Continuing Education & Specializations",
-    intro:
-      "A selection of focused courses and modules undertaken to deepen my expertise in specific areas of practice.",
+    shortName: "Continuing education",
     items: [
       {
         title: "CSEP-CEP Certification Preparation: Clinical Assessment",
@@ -385,12 +281,139 @@ export const credentialCategories: CredentialCategory[] = [
     ],
   },
   {
+    id: "tech",
+    name: "Technology, AI & Data Science",
+    shortName: "Technology, AI & data",
+    items: [
+      {
+        title: "Applied Software Engineering Fundamentals",
+        issuer: "IBM | Coursera",
+        bullets: [
+          "Software development lifecycle (SDLC)",
+          "Python app development and deployment",
+          "Git and GitHub for version control",
+          "Bash and Shell scripts",
+        ],
+        link: "https://coursera.org/share/4eea4e88f96ba991d56c4f9f1d21bb99",
+      },
+      {
+        title: "Modern Web Development with TypeScript",
+        issuer: "Edureka | Coursera",
+        description: "Completed Dec 2025",
+        bullets: [
+          "TypeScript fundamentals, compiler options, and advanced typing",
+          "Applied OOP principles in TypeScript for scalable application design",
+          "Built strongly typed React frontends with UI component libraries",
+          "Developed secure Node.js + MongoDB backends with TypeScript",
+        ],
+        link: "https://www.coursera.org/share/06276c6e44e52be09d46eafb36f45b86",
+      },
+      {
+        title: "Learn Tailwind CSS",
+        issuer: "Scrimba | Coursera",
+        description: "Completed Dec 2025",
+        bullets: [
+          "Applied Tailwind CSS utility classes for efficient, consistent styling",
+          "Designed responsive layouts across multiple device sizes",
+          "Built modular typography systems for clean, readable interfaces",
+        ],
+        link: "https://coursera.org/share/e6f093e1c2507c0b4cd2d137309807b8",
+      },
+      {
+        title: "AI Developer Professional Certificate",
+        issuer: "IBM | Coursera",
+        bullets: [
+          "Built full‑stack apps with Python, Flask, JS/HTML/CSS",
+          "Applied generative AI + prompt engineering for chatbots",
+          "Covered SDLC and core AI concepts",
+        ],
+        link: "https://coursera.org/share/da5a798ac863e1a300734eab74d7fb23",
+      },
+      {
+        title: "Certificate in Computer Science",
+        issuer: "Codecademy",
+        bullets: [
+          "Python, data structures, algorithms, discrete math",
+          "Databases (SQL/Postgres), computer architecture",
+          "Git/GitHub, software engineering fundamentals",
+        ],
+        link: "/certificates/Computer-Science-Certificate-Codecademy.pdf",
+      },
+      {
+        title: "Key Technologies for Business",
+        issuer: "IBM | Coursera",
+        bullets: [
+          "Cloud, Data & AI fundamentals",
+          "Business value/ROI framing and real‑world use cases",
+        ],
+        link: "https://coursera.org/share/65ff64b46dddcded8c15f23f2c83e390",
+      },
+      {
+        title: "Generative AI for Software Development",
+        issuer: "IBM | Coursera",
+        bullets: [
+          "Identified real-world generative AI uses and describe popular generative AI models and tools for text, code, image, audio, and video",
+          "Explained generative AI prompt engineering concepts, examples, and common tools and learn techniques needed to create effective, impactful prompts",
+          "Learned about tools and techniques to generate code snippets, scripts, test cases, and applications using generative AI models",
+          "Developed innovative software engineering solutions using AI-powered tools and LLMs  ",
+        ],
+        link: "https://coursera.org/share/cb66b7600648233d21d3305c1d255f80",
+      },
+      {
+        title: "Google AI Essentials",
+        issuer: "Coursera",
+        bullets: [
+          "Prompt engineering and responsible AI",
+          "Use gen‑AI to accelerate daily workflows",
+        ],
+        link: "https://coursera.org/share/42c9964ba2ed7f0cf3b59cf05bbca76b",
+      },
+      {
+        title: "Google Prompting Essentials Specialization",
+        issuer: "Coursera",
+        bullets: ["5‑step prompting framework", "Role‑play agents for targeted feedback"],
+        link: "https://coursera.org/share/44519615a08bc16b07578d3823aff3a5",
+      },
+      {
+        title: "Generative AI Leader",
+        issuer: "Google Cloud | Coursera",
+        bullets: [
+          "AI strategy and leadership fundamentals",
+          "Ethics, governance, and organizational adoption",
+        ],
+        link: "https://coursera.org/share/0add86dad9fda59d8e9d7c351c0fb528",
+      },
+      {
+        title: "AI Foundations for Business Specialization",
+        issuer: "IBM |Coursera",
+        bullets: [
+          "Applied AI/Data concepts for business",
+          "AI Ladder: data → deploy/operationalize",
+        ],
+        link: "https://coursera.org/share/bc2e25b39797ea16aa06750fec9f1435",
+      },
+      {
+        title: "Learn Python 3",
+        issuer: "Codecademy",
+        bullets: ["Python syntax, types, control flow, functions"],
+        link: "/certificates/Python3-Certificate-Codecademy.pdf",
+      },
+      {
+        title: "Learn JavaScript",
+        issuer: "Codecademy",
+        bullets: ["Variables, functions, arrays/objects, DOM"],
+        link: "/certificates/Javascript-Certificate-Codecademy.pdf",
+      },
+    ],
+  },
+  {
     id: "marketing",
     name: "Digital Marketing & Strategy",
-    intro: "Expertise in leveraging AI and traditional frameworks for digital growth.",
+    shortName: "Digital marketing",
     items: [
       {
         title: "Digital Marketing Certified",
+        kind: "Certification",
         issuer: "HubSpot Academy",
         bullets: [
           "Digital Marketing Fundamentals",
@@ -422,10 +445,7 @@ export const credentialCategories: CredentialCategory[] = [
       {
         title: "Canva Essentials",
         issuer: "Canva",
-        bullets: [
-          "Design fundamentals and tools",
-          "Visual storytelling and branding",
-        ],
+        bullets: ["Design fundamentals and tools", "Visual storytelling and branding"],
         link: "https://www.canva.com/design-school/certification-award/1315c37c-cf7f-4186-8263-45a88ba78d11",
       },
       {
@@ -450,11 +470,12 @@ export const credentialCategories: CredentialCategory[] = [
   },
   {
     id: "foundational",
-    name: "Foundational & Safety Certifications",
-    intro: "Essential qualifications and safety training.",
+    name: "Foundational & Safety Training",
+    shortName: "Safety & foundational training",
     items: [
       {
         title: "First Aid & CPR Level C",
+        kind: "Certification",
         issuer: "St. John Ambulance",
         description: "Comprehensive first aid and CPR.",
         validThrough: "Nov 2026",
@@ -485,6 +506,7 @@ export const credentialCategories: CredentialCategory[] = [
       },
       {
         title: "Procore Field Worker Certification",
+        kind: "Certification",
         issuer: "Procore",
         description: "Training on the use of Procore software",
         link: "http://verify.skilljar.com/c/x2fbtodfyb2d",

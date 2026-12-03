@@ -1,159 +1,222 @@
-"use client";
-import { useEffect, useRef, useState } from "react";
-import Link from "next/link";
-import { credentialCategories } from "../../lib/credentialsData";
+import { ArrowUpRight, ChevronDown } from "lucide-react";
+import {
+  credentialCategories,
+  type Credential,
+  type CredentialCategory,
+} from "../../lib/credentialsData";
+
+const featuredCredentials = credentialCategories.flatMap(({ items }) =>
+  items.filter((item) => item.featured),
+);
+
+const focus =
+  "rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-current";
+const proofStyle =
+  "inline-flex min-h-7 items-center gap-1 font-medium text-[color-mix(in_oklab,var(--primary)_72%,var(--foreground))] underline decoration-current/40 underline-offset-4 hover:decoration-current";
+
+function CredentialProof({ item }: { item: Credential }) {
+  if (!item.link) return null;
+
+  const label = item.proofLabel ?? "View certificate";
+
+  return (
+    <a
+      href={item.link}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label={label + " for " + item.title + " (opens in a new tab)"}
+      className={proofStyle + " " + focus}
+    >
+      {label}
+      <ArrowUpRight aria-hidden className="size-3.5 shrink-0" />
+    </a>
+  );
+}
+
+function CredentialDetails({ item }: { item: Credential }) {
+  if (!item.description && !item.bullets?.length) return null;
+
+  return (
+    <details className="group mt-0.5">
+      <summary
+        aria-label={"Details for " + item.title}
+        className={
+          "inline-flex min-h-6 cursor-pointer list-none items-center gap-1 text-sm text-muted-foreground hover:text-foreground [&::-webkit-details-marker]:hidden " +
+          focus
+        }
+      >
+        <ChevronDown aria-hidden className="size-3.5 group-open:rotate-180" />
+        Details
+      </summary>
+      <div className="mt-2 max-w-prose space-y-2 border-l border-border pl-3 text-sm leading-relaxed text-foreground/80">
+        {item.description && <p>{item.description}</p>}
+        {!!item.bullets?.length && (
+          <ul className="list-disc space-y-1 pl-4">
+            {item.bullets.map((topic) => (
+              <li key={topic}>{topic}</li>
+            ))}
+          </ul>
+        )}
+      </div>
+    </details>
+  );
+}
+
+function CredentialStatus({ item }: { item: Credential }) {
+  if (!item.validThrough) return null;
+
+  return <span>Valid through {item.validThrough}</span>;
+}
+
+function SectionLinks() {
+  return (
+    <ul role="list" className="space-y-1">
+      {credentialCategories.map(({ id, name, shortName }) => (
+        <li key={id}>
+          <a
+            href={"#" + id}
+            className={
+              "inline-flex min-h-7 items-center py-1 leading-snug text-muted-foreground underline-offset-4 hover:text-foreground hover:underline " +
+              focus
+            }
+          >
+            {shortName ?? name}
+          </a>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+function CredentialSection({ category }: { category: CredentialCategory }) {
+  return (
+    <section aria-labelledby={category.id}>
+      <h2
+        id={category.id}
+        tabIndex={-1}
+        className="scroll-mt-20 text-xl font-semibold tracking-tight outline-offset-4 sm:text-2xl"
+      >
+        {category.name}
+      </h2>
+      <ul role="list" className="mt-4 divide-y divide-border border-y border-border">
+        {category.items.map((item) => (
+          <li
+            key={item.title}
+            className="grid gap-x-6 gap-y-1 py-3.5 sm:grid-cols-[minmax(0,1fr)_auto]"
+          >
+            <div className="min-w-0">
+              <h3 className="font-semibold leading-snug">{item.title}</h3>
+              <p className="mt-1 flex flex-wrap items-baseline gap-x-2 gap-y-0.5 text-sm text-muted-foreground">
+                <span>{item.issuer}</span>
+                <span aria-hidden>·</span>
+                <span>{item.kind ?? "Coursework"}</span>
+              </p>
+              {item.validThrough && (
+                <p className="mt-1 text-sm text-muted-foreground">
+                  <CredentialStatus item={item} />
+                </p>
+              )}
+              <CredentialDetails item={item} />
+            </div>
+            {item.link && (
+              <div className="text-sm sm:justify-self-end">
+                <CredentialProof item={item} />
+              </div>
+            )}
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
 
 export default function CredentialsPage() {
-  const tocRef = useRef<HTMLDivElement | null>(null);
-  const tocContainerRef = useRef<HTMLDivElement | null>(null);
-  const [tocOffset, setTocOffset] = useState<number>(96);
-
-  // Measure the TOC (nav) height so we can offset scroll targets to appear below it
-  useEffect(() => {
-    const measure = () => {
-      const container = tocContainerRef.current;
-      const nav = tocRef.current;
-      const h = container?.offsetHeight ?? nav?.offsetHeight ?? 0;
-      // Read the sticky top offset from the sticky container (aside)
-      const topStr = container ? getComputedStyle(container).top : "0";
-      let topPx = Number.parseFloat(topStr || "0");
-      // Some mobile browsers may return 'auto' for sticky top; fall back to known Tailwind values
-      if (!isFinite(topPx) || topStr === "auto") {
-        topPx = window.matchMedia("(min-width: 768px)").matches ? 96 : 80; // md:top-24 -> 96px, top-20 -> 80px
-      }
-      // bottom of sticky nav = sticky top offset + measured height
-      const bottom = (Number.isNaN(topPx) ? 0 : topPx) + h;
-      // add a little extra spacing so the summary title is fully visible
-      setTocOffset(bottom + 12);
-    };
-    measure();
-    window.addEventListener("resize", measure);
-    return () => window.removeEventListener("resize", measure);
-  }, []);
-  // Auto-open the matching accordion when navigating to a hash (e.g., /credentials#clinical)
-  useEffect(() => {
-    const openForHash = () => {
-      const hash = typeof window !== "undefined" ? window.location.hash.replace("#", "") : "";
-      if (!hash) return;
-      const section = document.getElementById(hash);
-      const details = section?.querySelector("details") as HTMLDetailsElement | null;
-      if (details && !details.open) {
-        details.open = true;
-      }
-    };
-
-    openForHash();
-    window.addEventListener("hashchange", openForHash);
-    return () => window.removeEventListener("hashchange", openForHash);
-  }, []);
   return (
-    <section className="container mx-auto px-4 py-12">
-      <h1 className="text-3xl font-semibold tracking-tight">
-        Credentials & Professional Development
-      </h1>
-      <p className="mt-4 max-w-prose text-foreground/70">
-        I am a firm believer in lifelong learning to stay current in the fields of kinesiology and
-        technology. Below is a comprehensive list of my professional licenses, advanced
-        certifications, and continuing education courses. Where available, a link is provided to
-        verify the credential.
-      </p>
-
-      <p className="mt-3 text-sm">
-        <Link
+    <div className="mx-auto max-w-[72rem] px-5 pt-10 pb-16 sm:px-8 sm:pt-16 sm:pb-24">
+      <header className="flex flex-wrap items-end justify-between gap-x-8 gap-y-3">
+        <div>
+          <h1 className="text-4xl font-semibold tracking-tight sm:text-6xl">Credentials</h1>
+          <p className="mt-3 max-w-[48ch] text-base leading-relaxed text-muted-foreground">
+            Professional registration, education, certifications, and continuing education.
+          </p>
+        </div>
+        <a
           href="https://www.credly.com/users/noah-muller"
-          className="font-medium underline underline-offset-4"
+          className={proofStyle + " text-sm " + focus}
         >
-          View my Credly badges
-        </Link>
-      </p>
+          View Credly badges <ArrowUpRight aria-hidden className="size-3.5" />
+        </a>
+      </header>
 
-      {/* On this page index + content layout */}
-      <div className="mt-8 grid gap-8 md:grid-cols-[240px_1fr]">
-        <aside ref={tocContainerRef} className="sticky top-20 z-20 self-start md:top-24">
-          <nav
-            aria-label="On this page"
-            ref={tocRef}
-            className="rounded-lg border bg-background p-4 shadow-sm"
-          >
-            <h2 className="text-sm font-semibold">On this page</h2>
-            <ul className="mt-3 grid gap-2 text-sm">
-              {credentialCategories.map((cat) => (
-                <li key={cat.id}>
-                  <a
-                    href={`#${cat.id}`}
-                    className="text-primary underline-offset-4 hover:underline"
-                    onClick={() => {
-                      const section = document.getElementById(cat.id);
-                      const details = section?.querySelector(
-                        "details",
-                      ) as HTMLDetailsElement | null;
-                      if (details && !details.open) details.open = true;
-                    }}
-                  >
-                    {cat.name}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </nav>
-        </aside>
+      <section
+        aria-labelledby="featured-qualifications"
+        className="mt-7 rounded-xl border border-primary/15 bg-primary/6 px-5 pt-5 pb-1 sm:mt-9 sm:px-7 sm:pt-6 sm:pb-6"
+      >
+        <h2 id="featured-qualifications" className="text-sm font-semibold">
+          Featured qualifications
+        </h2>
+        <ul
+          role="list"
+          className="mt-2 grid divide-y divide-primary/15 sm:mt-5 sm:grid-cols-3 sm:divide-x sm:divide-y-0"
+        >
+          {featuredCredentials.map((item) => (
+            <li
+              key={item.title}
+              className="flex flex-col items-start py-4 first:pt-2 last:pb-4 sm:px-5 sm:py-0 sm:first:pt-0 sm:first:pl-0 sm:last:pr-0 sm:last:pb-0 lg:px-6"
+            >
+              <p className="text-xs font-semibold tracking-wide text-muted-foreground uppercase">
+                {item.kind}
+              </p>
+              <h3 className="mt-1 text-lg font-semibold leading-snug tracking-tight">
+                {item.title}
+              </h3>
+              <p className="mt-1 text-sm text-muted-foreground">{item.issuer}</p>
+              {item.validThrough && (
+                <p className="mt-1 text-sm text-muted-foreground">
+                  <CredentialStatus item={item} />
+                </p>
+              )}
+              <div className="mt-auto pt-1.5 text-sm">
+                <CredentialProof item={item} />
+              </div>
+            </li>
+          ))}
+        </ul>
+      </section>
 
-        <div className="grid gap-4">
-          {credentialCategories.map((cat) => (
-            <div key={cat.id} id={cat.id} style={{ scrollMarginTop: tocOffset }}>
-              <details className="rounded-lg border">
-                <summary className="cursor-pointer select-none rounded-lg px-4 py-3 text-base font-medium">
-                  {cat.name}
-                  {cat.intro ? (
-                    <p className="mt-1 text-sm font-normal text-foreground/60">{cat.intro}</p>
-                  ) : null}
-                </summary>
-                <div className="border-t px-4 py-3">
-                  <ul className="grid gap-4">
-                    {cat.items.map((item) => (
-                      <li key={item.title} className="rounded-md border p-4">
-                        <h3 className="text-sm font-semibold leading-tight">{item.title}</h3>
-                        {item.issuer ? (
-                          <p className="mt-1 text-xs text-foreground/70">
-                            Issued by: {item.issuer}
-                          </p>
-                        ) : null}
-                        {item.validThrough ? (
-                          <p className="mt-1 text-xs text-foreground/70">
-                            Valid through: {item.validThrough}
-                          </p>
-                        ) : null}
-                        {item.description ? (
-                          <p className="mt-2 text-sm text-foreground/80">{item.description}</p>
-                        ) : null}
-                        {item.bullets && item.bullets.length > 0 ? (
-                          <ul className="mt-2 list-disc pl-5 text-sm text-foreground/80">
-                            {item.bullets.map((b) => (
-                              <li key={b}>{b}</li>
-                            ))}
-                          </ul>
-                        ) : null}
-                        {item.link ? (
-                          <div className="mt-3">
-                            <Link
-                              href={item.link}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="text-sm text-primary underline-offset-4 hover:underline"
-                            >
-                              Verify credential
-                            </Link>
-                          </div>
-                        ) : null}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </details>
+      <div className="mt-8 grid min-w-0 gap-8 lg:mt-12 lg:grid-cols-[11rem_minmax(0,1fr)] lg:gap-12">
+        <nav
+          aria-label="On this page"
+          className="hidden self-start text-sm lg:sticky lg:top-20 lg:block"
+        >
+          <h2 className="mb-2 font-semibold">On this page</h2>
+          <div className="border-l border-border pl-3">
+            <SectionLinks />
+          </div>
+        </nav>
+        <nav aria-label="On this page" className="border-y border-border text-sm lg:hidden">
+          <details className="group">
+            <summary
+              className={
+                "flex min-h-11 cursor-pointer list-none items-center justify-between gap-2 font-semibold [&::-webkit-details-marker]:hidden " +
+                focus
+              }
+            >
+              Jump to a section
+              <ChevronDown aria-hidden className="size-4 group-open:rotate-180" />
+            </summary>
+            <div className="pb-3">
+              <SectionLinks />
             </div>
+          </details>
+        </nav>
+
+        <div className="space-y-10 sm:space-y-14">
+          {credentialCategories.map((category) => (
+            <CredentialSection key={category.id} category={category} />
           ))}
         </div>
       </div>
-    </section>
+    </div>
   );
 }
