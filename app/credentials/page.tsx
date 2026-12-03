@@ -175,14 +175,15 @@ export default function CredentialsPage() {
           <div className={styles.intro}>
             <h1>Credentials</h1>
             <p>
-              Registration, education, and continuing development in kinesiology and technology.
+              My professional registration, education, and training in kinesiology, exercise
+              science, and technology.
             </p>
             <div className={styles.introActions}>
               <a href="#credential-index" className={styles.browse}>
-                Browse the index <ArrowDown aria-hidden className="size-4 shrink-0" />
+                View all credentials <ArrowDown aria-hidden className="size-4 shrink-0" />
               </a>
               <a href="https://www.credly.com/users/noah-muller" className={styles.proof}>
-                View Credly badges <ArrowUpRight aria-hidden className="size-3.5 shrink-0" />
+                View my Credly badges <ArrowUpRight aria-hidden className="size-3.5 shrink-0" />
               </a>
             </div>
           </div>
@@ -208,7 +209,7 @@ export default function CredentialsPage() {
       <section aria-labelledby="credential-index" className={styles.shell + " " + styles.directory}>
         <div className={styles.indexTitle}>
           <h2 id="credential-index" tabIndex={-1}>
-            Credential index
+            Education, certifications &amp; training
           </h2>
           <p className={styles.count}>{credentialCount} credentials</p>
         </div>
