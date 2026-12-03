@@ -81,15 +81,16 @@ export const credentialCategories: CredentialCategory[] = [
         link: "/certificates/strength-and-performance-coach-certificate.pdf",
       },
       {
-        title: "Integrated Manual Therapy (IMT) Certification",
-        kind: "Certification",
+        title: "Integrated Manual Therapist (Candidate)",
+        kind: "Coursework",
+        proofLabel: "View coursework certificate",
         issuer: "Brookbush Institute",
         bullets: [
           "Evidence‑based musculoskeletal assessment",
           "Joint mobilization, soft‑tissue techniques",
           "Movement analysis and manual interventions",
         ],
-        expiresOn: "2027-08-04",
+        expiresOn: "2028-11-26",
         link: "/certificates/integrated-manual-therapist-certificate.pdf",
       },
       {
@@ -112,7 +113,7 @@ export const credentialCategories: CredentialCategory[] = [
           "Evidence‑based assessment and program design",
           "Individualized training plans; injury prevention",
         ],
-        expiresOn: "2027-07-06",
+        expiresOn: "2028-11-26",
         link: "/certificates/certified-personal-trainer-certificate(brookbush).pdf",
       },
     ],
